@@ -109,21 +109,58 @@
   /**
    * Mobile nav toggle
    */
-  on('click', '.mobile-nav-toggle', function(e) {
-    select('#navbar').classList.toggle('navbar-mobile')
-    this.classList.toggle('bi-list')
-    this.classList.toggle('bi-x')
+  const resetMenuState = (closeMobile = false) => {
+    let navbar = select('#navbar')
+    let mobileToggle = select('.mobile-nav-toggle')
+    let menuToggle = select('.menu-toggle')
+    let menu = select('#main-menu')
+    if (!navbar || !menuToggle || !menu) return
+
+    menu.classList.remove('dropdown-active')
+    menuToggle.setAttribute('aria-expanded', 'false')
+    menu.setAttribute('aria-hidden', 'true')
+    if (closeMobile && mobileToggle) {
+      navbar.classList.remove('navbar-mobile')
+      mobileToggle.classList.add('bi-list')
+      mobileToggle.classList.remove('bi-x')
+      mobileToggle.setAttribute('aria-expanded', 'false')
+      mobileToggle.setAttribute('aria-label', 'Abrir menu')
+    }
+  }
+
+  on('click', '.mobile-nav-toggle', function() {
+    let navbar = select('#navbar')
+    let isOpen = navbar.classList.toggle('navbar-mobile')
+    this.classList.toggle('bi-list', !isOpen)
+    this.classList.toggle('bi-x', isOpen)
+    this.setAttribute('aria-expanded', String(isOpen))
+    this.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu')
+    if (!isOpen) resetMenuState()
   })
 
   /**
    * Mobile nav dropdowns activate
    */
-  on('click', '.navbar .dropdown > a', function(e) {
-    if (select('#navbar').classList.contains('navbar-mobile')) {
-      e.preventDefault()
-      this.nextElementSibling.classList.toggle('dropdown-active')
-    }
+  on('click', '.navbar .dropdown > .menu-toggle', function(e) {
+    e.preventDefault()
+    let menu = this.nextElementSibling
+    let isOpen = menu.classList.toggle('dropdown-active')
+    this.setAttribute('aria-expanded', String(isOpen))
+    menu.setAttribute('aria-hidden', String(!isOpen))
   }, true)
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return
+    let navbar = select('#navbar')
+    let toggle = select('.mobile-nav-toggle')
+    if (!navbar) return
+    let menuToggle = select('.menu-toggle')
+    let menuOpen = menuToggle && menuToggle.getAttribute('aria-expanded') === 'true'
+    let mobileOpen = navbar.classList.contains('navbar-mobile')
+    if (!menuOpen && !mobileOpen) return
+    resetMenuState(mobileOpen)
+    ;(mobileOpen ? toggle : menuToggle).focus()
+  })
 
   /**
    * Scrool with ofset on links with a class name .scrollto
@@ -133,12 +170,7 @@
       e.preventDefault()
 
       let navbar = select('#navbar')
-      if (navbar.classList.contains('navbar-mobile')) {
-        navbar.classList.remove('navbar-mobile')
-        let navbarToggle = select('.mobile-nav-toggle')
-        navbarToggle.classList.toggle('bi-list')
-        navbarToggle.classList.toggle('bi-x')
-      }
+      resetMenuState(navbar.classList.contains('navbar-mobile'))
       scrollto(this.hash)
     }
   }, true)
