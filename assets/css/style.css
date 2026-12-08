@@ -135,6 +135,7 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 # Header
 --------------------------------------------------------------*/
 #contact-bar {
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -177,7 +178,6 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
   transition: all 0.5s;
   z-index: 997;
   padding: 8px 0;
-  top: 36px;
 }
 
 #header.fixed-top, #header.header-inner-pages {
@@ -380,6 +380,7 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 
 @media (max-width: 991px) {
   #contact-bar {
+    display: block;
     min-height: 42px;
   }
 
@@ -397,6 +398,10 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 
   #header {
     top: 42px;
+  }
+
+  #navbar .header-info {
+    display: none;
   }
 
   .mobile-nav-toggle {
