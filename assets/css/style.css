@@ -315,7 +315,23 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
   border: 0;
   background: transparent;
   line-height: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
   transition: 0.5s;
+}
+
+/* Keep the mobile control visible even when the optional icon font is unavailable. */
+.mobile-nav-toggle::before {
+  content: "☰";
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.mobile-nav-toggle.bi-x::before {
+  content: "×";
 }
 
 .mobile-nav-toggle.bi-x {
