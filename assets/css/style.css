@@ -134,10 +134,50 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 /*--------------------------------------------------------------
 # Header
 --------------------------------------------------------------*/
+#contact-bar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  min-height: 36px;
+  background: #6e2d67;
+  color: #fff;
+}
+
+.contact-bar__inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  min-height: 36px;
+}
+
+.contact-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.contact-bar__link:hover,
+.contact-bar__link:focus {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.contact-bar__link img {
+  object-fit: contain;
+}
+
 #header {
   transition: all 0.5s;
   z-index: 997;
-  padding: 0px;
+  padding: 8px 0;
 }
 
 #header.fixed-top, #header.header-inner-pages {
@@ -151,9 +191,9 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
   font-size: 30px;
   margin: 0px;
   padding: 0;
-  line-height: 20;
-  font-weight: 50;
-  letter-spacing: 20px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0;
   text-transform: uppercase;
     align-items: center;
 }
@@ -165,7 +205,7 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 }
 
 #header .logo img {
-  max-height: 100px;
+  max-height: 64px;
   align-items: center;
 }
 
@@ -180,15 +220,36 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 }
 
 .navbar ul {
-  margin: 100;
-  padding: 50;
-  display: inline;
+  margin: 0;
+  padding: 0;
+  display: flex;
   list-style: none;
   align-items: center;
 }
 
 .navbar li {
   position: relative;
+}
+
+.navbar .header-info a {
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.navbar .header-info img {
+  object-fit: contain;
+}
+
+.navbar .menu-toggle {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  font: inherit;
 }
 
 .navbar a, .navbar a:focus {
@@ -244,6 +305,13 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
   border-radius: 4px;
 }
 
+/* Script-controlled state must work without hover (touch, keyboard, and mouse). */
+.navbar .dropdown > ul.dropdown-active {
+  opacity: 1;
+  top: 100%;
+  visibility: visible;
+}
+
 .navbar .dropdown ul li {
   min-width: 200px;
 }
@@ -264,30 +332,14 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
   color: #6e2d67;
 }
 
-.navbar .dropdown:hover > ul {
-  opacity: 1;
-  top: 100%;
-  visibility: visible;
-}
-
 .navbar .dropdown .dropdown ul {
   top: 0;
   left: calc(100% - 30px);
   visibility: hidden;
 }
 
-.navbar .dropdown .dropdown:hover > ul {
-  opacity: 1;
-  top: 0;
-  left: 100%;
-  visibility: visible;
-}
-
 @media (max-width: 1366px) {
   .navbar .dropdown .dropdown ul {
-    left: -100%;
-  }
-  .navbar .dropdown .dropdown:hover > ul {
     left: -100%;
   }
 }
@@ -299,9 +351,27 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
   color: #fff;
   font-size: 8px;
   cursor: pointer;
-  display: inline;
+  display: none;
+  border: 0;
+  background: transparent;
   line-height: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
   transition: 0.5s;
+}
+
+/* Keep the mobile control visible even when the optional icon font is unavailable. */
+.mobile-nav-toggle::before {
+  content: "☰";
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.mobile-nav-toggle.bi-x::before {
+  content: "×";
 }
 
 .mobile-nav-toggle.bi-x {
@@ -309,62 +379,100 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 }
 
 @media (max-width: 991px) {
+  #contact-bar {
+    display: block;
+    min-height: 42px;
+  }
+
+  .contact-bar__inner {
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 42px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .contact-bar__link {
+    font-size: 12px;
+  }
+
+  #header {
+    top: 42px;
+  }
+
+  #navbar .header-info {
+    display: none;
+  }
+
   .mobile-nav-toggle {
     display: block;
+    z-index: 1001;
+    font-size: 28px;
   }
-  .navbar ul {
-    display: center;
+  .navbar {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .contact-bar__inner {
+    gap: 6px;
+  }
+
+  .contact-bar__link {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .contact-bar__link img {
+    height: 20px;
+    width: 20px;
   }
 }
 
 .navbar-mobile {
   position: fixed;
-  overflow: hidden;
-  top: 10px;
+  display: block;
+  top: 0;
   right: 0;
   left: 0;
   bottom: 0;
-  background: #6e2d67;
-  transition: 0.6s;
-  z-index: 999;
+  padding: 76px 20px 24px;
+  background: rgba(110, 45, 103, 0.98);
+  overflow-y: auto;
+  z-index: 1000;
 }
 
-.navbar-mobile a, .navbar-mobilea:focus {
+.navbar-mobile > ul,
+.navbar-mobile > ul > li { display: block; }
+
+.navbar-mobile a, .navbar-mobile a:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 0 30px 300px;
-  font-size: 12px;
+  padding: 10px 0;
+  font-size: 16px;
   font-weight: 500;
   color: #fff;
   white-space: nowrap;
   transition: 0.3s;
 }
 .navbar-mobile .mobile-nav-toggle {
-  position: flex;
+  position: absolute;
   top: 6px;
   right: 5px;
 }
 
 .navbar-mobile ul {
-  display: fixed;
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  bottom: 6px;
-  left: 0px;
-  padding: 3px 0;
-  border-radius: 4px;
-  background-color: #fff;
-  overflow-y: hidden;
-  transition: 0.6s;
+  padding: 0;
 }
 
 .navbar-mobile a {
-  padding: 7px 9px;
-  font-size: 80px;
-  color: #000000;
+  color: #fff;
 }
+
+.navbar-mobile .header-info a { justify-content: flex-start; }
+.navbar-mobile .menu-toggle { display: none; }
 
 
 
@@ -375,14 +483,19 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 
 .navbar-mobile .dropdown ul {
   position: static;
-  display: fixed;
-  margin: 7px 9px;
-  padding: 8px 2;
-  z-index: 99;
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.navbar-mobile .dropdown > ul[aria-hidden="true"] { display: none; }
+
+.navbar-mobile .dropdown > ul.dropdown-active {
+  display: block;
   opacity: 1;
   visibility: visible;
-  background: #fff;
-  box-shadow: 0px 0px 2px rgba(127, 137, 161, 0.25);
+  top: auto;
 }
 
 .navbar-mobile .dropdown ul li {
@@ -391,6 +504,14 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 
 .navbar-mobile .dropdown ul a {
   padding: 6px 8px;
+  color: #fff;
+}
+
+.navbar-mobile .dropdown ul a:hover,
+.navbar-mobile .dropdown ul a:focus,
+.navbar-mobile .dropdown ul li:hover > a {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .navbar-mobile .dropdown ul a i {
@@ -473,7 +594,9 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 
 @media (max-width: 991px) {
   #hero {
-    height: 100vh;
+    height: auto;
+    min-height: 0;
+    padding: 128px 0 56px;
     text-align: center;
   }
   #hero .animated {
@@ -484,7 +607,7 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
     text-align: center;
   }
   #hero .hero-img img {
-    width: 50%;
+    width: min(70%, 360px);
   }
 }
 
@@ -538,6 +661,17 @@ section {
   padding: 60px 0;
   overflow: hidden;
   box-shadow: 0px 10px 15px 0 rgba(0, 0, 0, 0.2);
+}
+
+img, iframe { max-width: 100%; }
+
+@media (max-width: 768px) {
+  section { padding: 44px 0; }
+  .section-title { padding-bottom: 20px; }
+  .section-title h2 { font-size: 26px; }
+  .contact .info { padding: 20px; }
+  .contact iframe { width: 100%; height: 300px; }
+  .why-us .img { min-height: 220px; margin-bottom: 24px; }
 }
 
 .section-bg {

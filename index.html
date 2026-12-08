@@ -46,45 +46,49 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261208" rel="stylesheet">
 
 
 </head>
 
 <body>
 
+  <div id="contact-bar" class="contact-bar" aria-label="Canais de contato">
+    <div class="container contact-bar__inner">
+      <a href="#" class="contact-bar__link">
+        <img src="assets/img/atendimento.png" height="24" width="24" alt="">
+        <span>Atendimento Internacional</span>
+      </a>
+      <a href="https://api.whatsapp.com/send?phone=5511996009058" class="contact-bar__link">
+        <img src="assets/img/clients/4.png" height="24" width="24" alt="WhatsApp">
+        <span>(11) 99600-9058</span>
+      </a>
+    </div>
+  </div>
+
   <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top header-scrolled ">
-    <div class="container d-flex align-items-center.active">
-
-     
-      <!-- Uncomment below if you prefer to use an image logo -->
-      <a href="index.html" class="logo me-auto d-flex align-items-center.active "><img src="assets/img/guedala.logo_.png" alt="" class="img-fluid"></a>
-
-      <nav id="navbar" class="navbar">
+  <header id="header" class="fixed-top header-scrolled">
+    <div class="container d-flex align-items-center">
+      <a href="index.html" class="logo me-auto d-flex align-items-center">
+        <img src="assets/img/guedala.logo_.png" alt="Guedala" class="img-fluid">
+      </a>
+      <nav id="navbar" class="navbar" aria-label="Navegação principal">
         <ul>
-        
-        <br>  <a class="" href="#"><strong>Atendimento Internacional &#160 </strong><img src="assets/img/atendimento.png"  height="40" width="40" </a><br>
-          
-           <a class="" href="https://api.whatsapp.com/send?phone=5511996009058">&#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160<strong>(11) 99600-9058 &#160 </strong><img src="assets/img/clients/4.png"  height="40" width="40" </a><br><br>
-          
-          <br><li class="dropdown"><a href="#">&#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160 &#160&#160 &#160 &#160 &#160 <strong>Menu &#160 &#160  </strong><i class="bx bx-menu"></i></a>
-            <ul>
-             <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
-          <li><a class="nav-link scrollto" href="#why-us">Sobre Nós</a></li>
-          <li><a class="nav-link scrollto" href="#services">Especialidades</a></li>
-          <li><a class="nav-link   scrollto" href="#contact">Contato</a></li>
-          <li><a class="nav-link   scrollto" href="#responsabilidade">Responsabilidade Social</a></li>
+          <li class="header-info"><a href="#"><strong>Atendimento Internacional</strong><img src="assets/img/atendimento.png" height="40" width="40" alt=""></a></li>
+          <li class="header-info"><a href="https://api.whatsapp.com/send?phone=5511996009058"><strong>(11) 99600-9058</strong><img src="assets/img/clients/4.png" height="40" width="40" alt=""></a></li>
+          <li class="dropdown">
+            <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu"><strong>Menu</strong><i class="bx bx-menu" aria-hidden="true"></i></button>
+            <ul id="main-menu" aria-hidden="true">
+              <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
+              <li><a class="nav-link scrollto" href="#why-us">Sobre Nós</a></li>
+              <li><a class="nav-link scrollto" href="#services">Especialidades</a></li>
+              <li><a class="nav-link scrollto" href="#contact">Contato</a></li>
+              <li><a class="nav-link scrollto" href="#responsabilidade">Responsabilidade Social</a></li>
             </ul>
           </li>
-          
         </ul>
-        
-          
-        
-        </ul>
-        
       </nav><!-- .navbar -->
+      <button type="button" class="mobile-nav-toggle bi bi-list" aria-label="Abrir menu" aria-controls="navbar" aria-expanded="false"></button>
 
     </div>
   </header><!-- End Header -->
@@ -783,7 +787,7 @@ Considerado de Utilidade Pública Municipal através da Lei n° 6.089 de 21 de d
 
         <div class="section-title">
           <h2>NOSSO ENDEREÇO</h2>
-          <p><h4><strong>ATENDIMENTO PRESENCIAL:</strong> MEDICAL CENTER MORUMBI </h5>
+          <p><strong>ATENDIMENTO PRESENCIAL:</strong> MEDICAL CENTER MORUMBI</p>
           
         </div>
 
@@ -795,16 +799,16 @@ Considerado de Utilidade Pública Municipal através da Lei n° 6.089 de 21 de d
                 
                 <h4>Endereço:</h4></h4> 
                 <p><strong>Jardim Guedala</strong></p>
-                <a href="https://g.page/guedala_terapia?share"><img src="assets/img/clients/marked.png" height="40" width="40">
-                  &#160 &#160 Rua José Jannarelli, 199 - Jardim Guedala, São Paulo - SP, &#160 &#160 &#160 &#160&#160 &#160 &#160 &#160 &#160 05615-000</a>
+                <a href="https://g.page/guedala_terapia?share"><img src="assets/img/clients/marked.png" height="40" width="40" alt="Localização">
+                  Rua José Jannarelli, 199 - Jardim Guedala, São Paulo - SP, 05615-000</a>
               </div><br>
 
             
  <div class="phone">
                 
                 <h4>Telefone:</h4>
-                <a href="https://api.whatsapp.com/send?phone=5511996009058"><img src="assets/img/clients/4.png" height="40" width="40" >
-                  <strong> &#160 &#160 (11) 99600-9058</strong></a>
+                <a href="https://api.whatsapp.com/send?phone=5511996009058"><img src="assets/img/clients/4.png" height="40" width="40" alt="WhatsApp">
+                  <strong>(11) 99600-9058</strong></a>
            
               </div>
 
@@ -891,7 +895,7 @@ Considerado de Utilidade Pública Municipal através da Lei n° 6.089 de 21 de d
   <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
 
   <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261208"></script>
 
 </body>
 
