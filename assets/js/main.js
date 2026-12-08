@@ -131,11 +131,19 @@
   on('click', '.mobile-nav-toggle', function() {
     let navbar = select('#navbar')
     let isOpen = navbar.classList.toggle('navbar-mobile')
+    let menuToggle = select('.menu-toggle')
+    let menu = select('#main-menu')
     this.classList.toggle('bi-list', !isOpen)
     this.classList.toggle('bi-x', isOpen)
     this.setAttribute('aria-expanded', String(isOpen))
     this.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu')
-    if (!isOpen) resetMenuState()
+    if (isOpen && menuToggle && menu) {
+      menu.classList.add('dropdown-active')
+      menuToggle.setAttribute('aria-expanded', 'true')
+      menu.setAttribute('aria-hidden', 'false')
+    } else if (!isOpen) {
+      resetMenuState()
+    }
   })
 
   /**

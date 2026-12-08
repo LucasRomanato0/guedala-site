@@ -467,7 +467,7 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 }
 
 .navbar-mobile .header-info a { justify-content: flex-start; }
-.navbar-mobile .menu-toggle { width: 100%; justify-content: flex-start; padding: 14px 0; }
+.navbar-mobile .menu-toggle { display: none; }
 
 
 
@@ -478,11 +478,13 @@ figure.foto-legenda img {  /* seleciona todas as img dentro de figure com a clas
 
 .navbar-mobile .dropdown ul {
   position: static;
-  display: none;
-  margin: 0 0 8px;
-  padding: 8px 12px;
-  background: rgba(255,255,255,.12);
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
+
+.navbar-mobile .dropdown > ul[aria-hidden="true"] { display: none; }
 
 .navbar-mobile .dropdown > ul.dropdown-active {
   display: block;
